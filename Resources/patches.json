@@ -1,0 +1,41 @@
+{
+  "_note": "Bản 1.64 dùng IL2CPP metadata v29. Mọi patch tra theo TÊN class::method nên sống qua update nhỏ. Điền tên thật từ tab Thông tin > Dump (dump.txt) rồi bật switch tương ứng.",
+  "_modes": {
+    "bool_true": "hàm luôn trả true",
+    "bool_false": "hàm luôn trả false",
+    "ret_zero": "hàm trả 0",
+    "ret_one": "hàm trả 1",
+    "float_const": "hàm trả hằng số float (dùng khoá value)",
+    "clamp": "gọi hàm gốc rồi kẹp giá trị ≤ max (dùng cho speed/damage để né ngưỡng server)"
+  },
+  "patches": [
+    {
+      "class": "CMinimapSubCompBase",
+      "method": "get_IsVisible",
+      "argc": 1,
+      "mode": "bool_true",
+      "enable": "minimapOn",
+      "_verify": true,
+      "_note": "Mẫu cho 'hiện địch trên minimap' — xác nhận tên method bằng dump trước khi bật"
+    },
+    {
+      "class": "CEntityBase",
+      "method": "IsInFog",
+      "argc": 0,
+      "mode": "bool_false",
+      "enable": "visionOn",
+      "_verify": true,
+      "_note": "Mẫu cho 'mở rộng tầm nhìn' — bỏ fog"
+    },
+    {
+      "class": "CActorAttrComponent",
+      "method": "get_MoveSpeed",
+      "argc": 0,
+      "mode": "clamp",
+      "max": 1.35,
+      "enable": "visionOn",
+      "_verify": true,
+      "_note": "Mẫu clamp tốc chạy: không vượt ngưỡng RES_ANTICHEAT_PARAM_MAX_MOVE_SPEED"
+    }
+  ]
+}

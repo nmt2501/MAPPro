@@ -1,0 +1,9 @@
+Package: com.mappro.lqmb
+Name: MAP PRO
+Version: 1.6.0
+Architecture: iphoneos-arm64
+Description: MAP PRO iOS 1.6 — Menu chức năng cho Liên Quân Mobile 1.64 (Antiban + Macro Tướng + Menu kiểu Chấp Tố)
+Maintainer: MAP PRO
+Author: MAP PRO
+Section: Tweaks
+Depends: firmware (>= 14.0)
